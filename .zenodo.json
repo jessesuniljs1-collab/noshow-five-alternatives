@@ -1,0 +1,17 @@
+{
+  "title": "The no-show paradox with five alternatives: nine voters suffice, six do not",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {"name": "Sunil, Jesse"}
+  ],
+  "description": "<p>Moulin showed that every Condorcet extension suffers from the no-show paradox: with at least four alternatives and enough voters, some voter is better off abstaining. Brandt, Geist and Peters (BGP) used SAT solving to show that with four alternatives the exact number of potential voters needed is twelve. They noted that five alternatives were beyond the reach of their method.</p><p>We show that five alternatives lower the threshold. On a pool of <em>nine</em> potential voters, no resolute Condorcet extension satisfies participation, even if the rule may depend on the identities of the voters. By BGP's Lemma 1 the same holds for every number of alternatives m &ge; 5. The proof is a certificate of 28 profiles, and the contradiction is printed in full as 48 elementary steps that a reader can check by hand. In the other direction, we give an anonymous, pairwise Condorcet extension that satisfies participation on every profile with at most six voters. Two independently written programs checked it exhaustively, one of them blind. Hence the five-alternative threshold satisfies 7 &le; n*(5) &le; 9, for arbitrary rules and for anonymous rules alike.</p><p>This archive contains the paper (PDF and LaTeX source), the certificate with its DRAT proof, the six-voter rule tables, and independent checkers. The research was carried out by two AI systems, Claude (Anthropic) and Codex (OpenAI), under the author's direction (see Section 8 of the paper). Preprint, not peer-reviewed.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "notes": "The paper, certificate and rule tables are licensed under CC BY 4.0. The code files (*.py) are licensed under MIT (see LICENSE in the archive).",
+  "keywords": ["social choice", "no-show paradox", "participation", "Condorcet extension", "SAT solving", "computational social choice"],
+  "language": "eng",
+  "related_identifiers": [
+    {"identifier": "10.1016/j.mathsocsci.2016.09.003", "relation": "references", "scheme": "doi"}
+  ]
+}
