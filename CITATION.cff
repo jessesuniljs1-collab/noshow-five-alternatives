@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this result, its certificate or its checkers, please cite the paper (preferred-citation)."
+title: "noshow-five-alternatives: certificate, rule tables and checkers for the no-show paradox with five alternatives"
+type: software
+authors:
+  - given-names: Jesse
+    family-names: Sunil
+version: "1.1"
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/jessesuniljs1-collab/noshow-five-alternatives"
+keywords:
+  - social choice
+  - no-show paradox
+  - participation
+  - Condorcet extension
+  - SAT solving
+abstract: >-
+  Five alternatives lower the threshold of the no-show paradox. On a pool of nine potential voters no resolute
+  Condorcet extension satisfies participation (hand-checkable certificate of 28 profiles), and an anonymous pairwise
+  Condorcet extension satisfies participation on all profiles with at most six voters. Hence 7 <= n*(5) <= 9,
+  compared with n*(4) = 12 (Brandt, Geist and Peters, 2017).
+preferred-citation:
+  type: unpublished
+  title: "The no-show paradox with five alternatives: nine voters suffice, six do not"
+  authors:
+    - given-names: Jesse
+      family-names: Sunil
+  year: 2026
+  url: "https://github.com/jessesuniljs1-collab/noshow-five-alternatives"

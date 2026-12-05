@@ -1,0 +1,10 @@
+n=6 sha256=daee1870341985a328540d15ae56edce5f36bef7aae0108abb622d87df296e80
+rows=151178
+k=1 reachable=120 strict_CW=120 incoming_joins=0 missing=0 CW_violations=0 join_violations=0
+k=2 reachable=4231 strict_CW=1095 incoming_joins=14400 missing=0 CW_violations=0 join_violations=0
+k=3 reachable=63064 strict_CW=53480 incoming_joins=507720 missing=0 CW_violations=0 join_violations=0
+k=4 reachable=541495 strict_CW=221130 incoming_joins=7567680 missing=0 CW_violations=0 join_violations=0
+k=5 reachable=3207928 strict_CW=2630440 incoming_joins=64979400 missing=0 CW_violations=0 join_violations=0
+k=6 reachable=14592249 strict_CW=7258125 incoming_joins=384951360 missing=0 CW_violations=0 join_violations=0
+PASS state_levels=18409087 strict_CW=10164390 joins=458020560
+free_before_bytes=11054456832 observed_peak_working_set_bytes=519860224 elapsed_seconds=11.6678261

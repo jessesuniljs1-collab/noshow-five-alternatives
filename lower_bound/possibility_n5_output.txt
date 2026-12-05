@@ -1,0 +1,6 @@
+n=5: classes 31,698 (symmetric 827); sources 5,456; Condorcet classes 23,942  [6s]
+edges 12,792,482  [157s]
+arc consistency: 3 rounds; empty 0; decided 23,942 of 31,698  [161s]
+SAT clauses 4,570,888  [167s]
+RESULT: SAT - a pairwise Condorcet extension with participation EXISTS for all profiles of <= 5 voters, so n*(5) > 5 [167s]
+rule saved: rule_n5.npz

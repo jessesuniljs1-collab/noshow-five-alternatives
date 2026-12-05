@@ -1,0 +1,6 @@
+k=1: tournaments 120; Condorcet violations so far 0; participation checks 0, violations 0
+k=2: tournaments 4,231; Condorcet violations so far 0; participation checks 14,400, violations 0
+k=3: tournaments 63,064; Condorcet violations so far 0; participation checks 522,120, violations 0
+k=4: tournaments 541,495; Condorcet violations so far 0; participation checks 8,089,800, violations 0
+k=5: tournaments 3,207,928; Condorcet violations so far 0; participation checks 73,069,200, violations 0
+RESULT: PASS (tournaments 3,816,838, participation checks 73,069,200)

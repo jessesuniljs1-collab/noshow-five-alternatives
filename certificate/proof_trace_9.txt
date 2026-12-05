@@ -1,0 +1,54 @@
+Certificate labelled_9.tsv: 28 profiles on 9 voter ids, 28 single-voter additions, 7 with a strict Condorcet winner.
+Condorcet winners (forced by the Condorcet axiom): f(P6) = a, f(P9) = a, f(P14) = e, f(P16) = c, f(P18) = c, f(P20) = b, f(P27) = d.
+Forward propagation empties P12 in round 8. Steps needed for that contradiction: 48 (of 62 deletions made). Each step below uses only the Condorcet facts and earlier steps.
+
+  1. f(P3) != a.  P18 = P3 + v1[aebcd], and f(P18) is in {c}, every element of which v1 ranks below a. If f(P3) = a, v1 would gain by abstaining from P18.
+  2. f(P3) != b.  P18 = P3 + v1[aebcd], and f(P18) is in {c}, every element of which v1 ranks below b. If f(P3) = b, v1 would gain by abstaining from P18.
+  3. f(P3) != e.  P18 = P3 + v1[aebcd], and f(P18) is in {c}, every element of which v1 ranks below e. If f(P3) = e, v1 would gain by abstaining from P18.
+  4. f(P7) != b.  P7 = P6 + v4[ceabd], and f(P6) is in {a}, every element of which v4 ranks above b. If f(P7) = b, v4 would be worse off for joining.
+  5. f(P7) != d.  P7 = P6 + v4[ceabd], and f(P6) is in {a}, every element of which v4 ranks above d. If f(P7) = d, v4 would be worse off for joining.
+  6. f(P10) != b.  P10 = P9 + v4[ceabd], and f(P9) is in {a}, every element of which v4 ranks above b. If f(P10) = b, v4 would be worse off for joining.
+  7. f(P15) != a.  P15 = P14 + v6[bdcea], and f(P14) is in {e}, every element of which v6 ranks above a. If f(P15) = a, v6 would be worse off for joining.
+  8. f(P17) != e.  P17 = P16 + v5[abdce], and f(P16) is in {c}, every element of which v5 ranks above e. If f(P17) = e, v5 would be worse off for joining.
+  9. f(P22) != d.  P22 = P20 + v4[ceabd], and f(P20) is in {b}, every element of which v4 ranks above d. If f(P22) = d, v4 would be worse off for joining.
+ 10. f(P26) != c.  P27 = P26 + v8[cdeab], and f(P27) is in {d}, every element of which v8 ranks below c. If f(P26) = c, v8 would gain by abstaining from P27.
+ 11. f(P4) != b.  P7 = P4 + v2[bdace], and f(P7) is in {a, c, e}, every element of which v2 ranks below b. If f(P4) = b, v2 would gain by abstaining from P7.
+ 12. f(P4) != d.  P7 = P4 + v2[bdace], and f(P7) is in {a, c, e}, every element of which v2 ranks below d. If f(P4) = d, v2 would gain by abstaining from P7.
+ 13. f(P5) != e.  P17 = P5 + v2[eacdb], and f(P17) is in {a, b, c, d}, every element of which v2 ranks below e. If f(P5) = e, v2 would gain by abstaining from P17.
+ 14. f(P8) != b.  P10 = P8 + v3[badec], and f(P10) is in {a, c, d, e}, every element of which v3 ranks below b. If f(P8) = b, v3 would gain by abstaining from P10.
+ 15. f(P13) != a.  P15 = P13 + v3[abdec], and f(P15) is in {b, c, d, e}, every element of which v3 ranks below a. If f(P13) = a, v3 would gain by abstaining from P15.
+ 16. f(P21) != d.  P22 = P21 + v9[dcbea], and f(P22) is in {a, b, c, e}, every element of which v9 ranks below d. If f(P21) = d, v9 would gain by abstaining from P22.
+ 17. f(P23) != d.  P23 = P22 + v3[ceabd], and f(P22) is in {a, b, c, e}, every element of which v3 ranks above d. If f(P23) = d, v3 would be worse off for joining.
+ 18. f(P25) != a.  P25 = P3 + v1[dceba], and f(P3) is in {c, d}, every element of which v1 ranks above a. If f(P25) = a, v1 would be worse off for joining.
+ 19. f(P25) != e.  P25 = P3 + v1[dceba], and f(P3) is in {c, d}, every element of which v1 ranks above e. If f(P25) = e, v1 would be worse off for joining.
+ 20. f(P28) != c.  P28 = P26 + v8[eabdc], and f(P26) is in {a, b, d, e}, every element of which v8 ranks above c. If f(P28) = c, v8 would be worse off for joining.
+ 21. f(P1) != d.  P21 = P1 + v1[dceba], and f(P21) is in {a, b, c, e}, every element of which v1 ranks below d. If f(P1) = d, v1 would gain by abstaining from P21.
+ 22. f(P2) != d.  P23 = P2 + v1[dceba], and f(P23) is in {a, b, c, e}, every element of which v1 ranks below d. If f(P2) = d, v1 would gain by abstaining from P23.
+ 23. f(P11) != e.  P11 = P5 + v2[bdcae], and f(P5) is in {a, b, c, d}, every element of which v2 ranks above e. If f(P11) = e, v2 would be worse off for joining.
+ 24. f(P15) != b.  P15 = P4 + v2[eacdb], and f(P4) is in {a, c, e}, every element of which v2 ranks above b. If f(P15) = b, v2 would be worse off for joining.
+ 25. f(P15) != d.  P15 = P4 + v2[eacdb], and f(P4) is in {a, c, e}, every element of which v2 ranks above d. If f(P15) = d, v2 would be worse off for joining.
+ 26. f(P19) != c.  P28 = P19 + v2[ceadb], and f(P28) is in {a, b, d, e}, every element of which v2 ranks below c. If f(P19) = c, v2 would gain by abstaining from P28.
+ 27. f(P24) != a.  P25 = P24 + v6[aecbd], and f(P25) is in {b, c, d}, every element of which v6 ranks below a. If f(P24) = a, v6 would gain by abstaining from P25.
+ 28. f(P24) != e.  P25 = P24 + v6[aecbd], and f(P25) is in {b, c, d}, every element of which v6 ranks below e. If f(P24) = e, v6 would gain by abstaining from P25.
+ 29. f(P8) != d.  P8 = P1 + v1[abced], and f(P1) is in {a, b, c, e}, every element of which v1 ranks above d. If f(P8) = d, v1 would be worse off for joining.
+ 30. f(P12) != d.  P12 = P2 + v1[abced], and f(P2) is in {a, b, c, e}, every element of which v1 ranks above d. If f(P12) = d, v1 would be worse off for joining.
+ 31. f(P13) != b.  P15 = P13 + v3[abdec], and f(P15) is in {c, e}, every element of which v3 ranks below b. If f(P13) = b, v3 would gain by abstaining from P15.
+ 32. f(P13) != d.  P15 = P13 + v3[abdec], and f(P15) is in {c, e}, every element of which v3 ranks below d. If f(P13) = d, v3 would gain by abstaining from P15.
+ 33. f(P28) != a.  P28 = P24 + v6[bdcea], and f(P24) is in {b, c, d}, every element of which v6 ranks above a. If f(P28) = a, v6 would be worse off for joining.
+ 34. f(P28) != e.  P28 = P24 + v6[bdcea], and f(P24) is in {b, c, d}, every element of which v6 ranks above e. If f(P28) = e, v6 would be worse off for joining.
+ 35. f(P11) != b.  P11 = P8 + v3[ceabd], and f(P8) is in {a, c, e}, every element of which v3 ranks above b. If f(P11) = b, v3 would be worse off for joining.
+ 36. f(P17) != a.  P17 = P13 + v3[ceabd], and f(P13) is in {c, e}, every element of which v3 ranks above a. If f(P17) = a, v3 would be worse off for joining.
+ 37. f(P19) != a.  P28 = P19 + v2[ceadb], and f(P28) is in {b, d}, every element of which v2 ranks below a. If f(P19) = a, v2 would gain by abstaining from P28.
+ 38. f(P19) != e.  P28 = P19 + v2[ceadb], and f(P28) is in {b, d}, every element of which v2 ranks below e. If f(P19) = e, v2 would gain by abstaining from P28.
+ 39. f(P5) != a.  P17 = P5 + v2[eacdb], and f(P17) is in {b, c, d}, every element of which v2 ranks below a. If f(P5) = a, v2 would gain by abstaining from P17.
+ 40. f(P23) != c.  P23 = P19 + v2[bdcae], and f(P19) is in {b, d}, every element of which v2 ranks above c. If f(P23) = c, v2 would be worse off for joining.
+ 41. f(P23) != e.  P23 = P19 + v2[bdcae], and f(P19) is in {b, d}, every element of which v2 ranks above e. If f(P23) = e, v2 would be worse off for joining.
+ 42. f(P2) != c.  P23 = P2 + v1[dceba], and f(P23) is in {a, b}, every element of which v1 ranks below c. If f(P2) = c, v1 would gain by abstaining from P23.
+ 43. f(P2) != e.  P23 = P2 + v1[dceba], and f(P23) is in {a, b}, every element of which v1 ranks below e. If f(P2) = e, v1 would gain by abstaining from P23.
+ 44. f(P11) != a.  P11 = P5 + v2[bdcae], and f(P5) is in {b, c, d}, every element of which v2 ranks above a. If f(P11) = a, v2 would be worse off for joining.
+ 45. f(P12) != a.  P12 = P11 + v9[dcbea], and f(P11) is in {c, d}, every element of which v9 ranks above a. If f(P12) = a, v9 would be worse off for joining.
+ 46. f(P12) != b.  P12 = P11 + v9[dcbea], and f(P11) is in {c, d}, every element of which v9 ranks above b. If f(P12) = b, v9 would be worse off for joining.
+ 47. f(P12) != c.  P12 = P2 + v1[abced], and f(P2) is in {a, b}, every element of which v1 ranks above c. If f(P12) = c, v1 would be worse off for joining.
+ 48. f(P12) != e.  P12 = P2 + v1[abced], and f(P2) is in {a, b}, every element of which v1 ranks above e. If f(P12) = e, v1 would be worse off for joining.
+
+After step 48, no outcome is possible at P12: no rule satisfies both axioms. QED

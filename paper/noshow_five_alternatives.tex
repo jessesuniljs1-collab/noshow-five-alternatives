@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\setlength{\emergencystretch}{3em}
+\newcommand{\AUTHOR}{Jesse Sunil}
+\newcommand{\REPO}{https://github.com/jessesuniljs1-collab/noshow-five-alternatives}
+\hypersetup{pdftitle={The no-show paradox with five alternatives: nine voters suffice, six do not},
+  pdfauthor={\AUTHOR}, pdfkeywords={no-show paradox, participation, Condorcet extension, SAT solving}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\nstar}{n^{*}}
+\newcommand{\rk}[1]{\texttt{#1}}
+
+\title{The no-show paradox with five alternatives:\\ nine voters suffice, six do not}
+\author{\AUTHOR\thanks{The research reported here was carried out by two AI systems, Claude (Anthropic) and Codex (OpenAI),
+under the author's direction; see Section~\ref{sec:ai}. All certificates, rule tables and checkers are at \url{\REPO}.}}
+\date{6 December 2026 \quad (version 1.1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Moulin showed that every Condorcet extension suffers from the no-show paradox: with at least four alternatives and
+enough voters, some voter is better off abstaining. Brandt, Geist and Peters (BGP) used SAT solving to find the exact
+number of potential voters needed with four alternatives: twelve. They noted that five alternatives were beyond the
+reach of their method. We show that five alternatives lower the threshold. On a pool of \emph{nine} potential voters, no
+resolute Condorcet extension satisfies participation, even if the rule may depend on the identities of the voters. By
+BGP's Lemma~1 the same holds for every number of alternatives $m \ge 5$. The proof is a certificate of 28 profiles.
+We print the contradiction in full as 48 elementary steps that a reader can check by hand. In the other direction, we
+give an anonymous, pairwise Condorcet extension that satisfies participation on every profile with at most six voters.
+Two independently written programs checked it exhaustively, one of them blind. Hence the five-alternative threshold
+satisfies $7 \le \nstar(5) \le 9$, for arbitrary rules and for anonymous rules alike.
+\end{abstract}
+
+\section{Introduction}
+
+A voting rule satisfies \emph{participation} if no voter can obtain a better outcome by abstaining. A rule is a
+\emph{Condorcet extension} if it elects the Condorcet winner, the alternative that beats every other in pairwise majority
+comparison, whenever one exists. Fishburn and Brams~\cite{FB83} observed that single transferable vote violates
+participation and named this the \emph{no-show paradox}. Moulin~\cite{Moulin88} proved that the paradox afflicts every
+Condorcet extension once there are at least four alternatives and at least 25 voters. With three alternatives, maximin
+with a fixed tie-breaking order avoids it. Holzman~\cite{Holzman88} extended Moulin's theorem from majority to quota
+versions of the Condorcet condition.
+
+Brandt, Geist and Peters~\cite{BGP17} asked how many voters the paradox really needs. Kardel had lowered Moulin's 25 to 21
+(as reported in~\cite{BGP17}). For four alternatives BGP settled the question with SAT solving. With at least twelve
+potential voters no Condorcet extension satisfies participation, and for four alternatives and up to eleven voters a
+Condorcet extension with participation exists. Through their Lemma~1, twelve also bounds the threshold for every larger
+number of alternatives. Whether more alternatives allow a smaller proof was left open. The authors could not check
+it, citing ``unmanageable branching factors'' with five alternatives~\cite{BGP17}. A later paper summarises the result
+as saying that no proof with fewer than twelve voters exists~\cite{BDP25}. That is correct for four alternatives;
+Theorem~\ref{thm:upper} shows that it fails for five.
+
+\paragraph{Results.} Let $\nstar(m)$ denote the least size of a pool of potential voters for which no Condorcet extension
+on $m$ alternatives satisfies participation (Section~\ref{sec:model}). BGP proved $\nstar(4) = 12$. We prove:
+\begin{itemize}[nosep]
+  \item \textbf{Theorem~\ref{thm:upper}.} $\nstar(5) \le 9$, and hence $\nstar(m) \le 9$ for all $m \ge 5$. The impossibility
+  holds for all resolute rules, including rules that treat voters differently.
+  \item \textbf{Theorem~\ref{thm:lower}.} $\nstar(5) \ge 7$. An anonymous pairwise rule witnesses this.
+\end{itemize}
+So adding a fifth alternative lowers the threshold from twelve to at most nine, and the exact value is 7, 8 or 9.
+Because the rule in Theorem~\ref{thm:lower} is anonymous and Theorem~\ref{thm:upper} covers all rules, the same interval
+holds for the threshold restricted to anonymous rules.
+
+\paragraph{Proofs.} Theorem~\ref{thm:upper} is proved by a finite certificate (Table~\ref{tab:cert}). Its contradiction
+follows from the two axioms in 48 steps, each of which compares two profiles that differ by one voter
+(Appendix~\ref{app:proof}). No computer is needed to check it. The certificate was also checked by two independently
+written programs and by a DRAT proof checker. Theorem~\ref{thm:lower} is computer-assisted. A rule table with 151{,}178
+entries was checked against every one of the 18{,}409{,}087 reachable (margin vector, electorate size) pairs and
+458{,}020{,}560 participation constraints. Two independently written checkers did this, one of them blind.
+
+\section{Model}\label{sec:model}
+
+We follow BGP~\cite{BGP17}. Let $A$ be a set of $m$ alternatives and $N^*$ a finite set of $n$ potential voters. An
+\emph{electorate} is a non-empty set $N \subseteq N^*$. A \emph{profile} $R$ on $N$ assigns to every voter $i \in N$ a strict
+ranking ${\succ_i}$ of $A$. A (resolute) \emph{voting rule} $f$ maps every profile on every electorate to one alternative.
+The rule may depend on the identities of the voters. For a profile $R$ on $N$, a voter $i \notin N$ and a ranking ${\succ}$,
+write $R + i[{\succ}]$ for the profile on $N \cup \{i\}$ that extends $R$ by $i$ voting ${\succ}$.
+
+The \emph{margin} of $x$ over $y$ in $R$ is $M_{xy}(R) = |\{i : x \succ_i y\}| - |\{i : y \succ_i x\}|$. An alternative $x$
+is the (strict) \emph{Condorcet winner} if $M_{xy}(R) > 0$ for all $y \neq x$. The axioms are:
+\begin{itemize}[nosep]
+  \item \textbf{Condorcet extension:} $f(R)$ is the Condorcet winner of $R$ whenever one exists.
+  \item \textbf{Participation:} $f(R + i[{\succ}]) \succeq f(R)$ for every profile $R$ on an electorate $N$, every voter
+  $i \in N^* \setminus N$ and every ranking ${\succ}$. Here $x \succeq y$ means $x \succ y$ or $x = y$.
+\end{itemize}
+Equivalently, a voter who abstains from $R + i[{\succ}]$ never obtains an outcome she strictly prefers. Since electorates
+are non-empty, participation constrains only pairs of electorates of sizes $k$ and $k+1$ with $k \ge 1$.
+
+Let $\nstar(m)$ be the least $n$ such that, for a pool of $n$ potential voters and $m$ alternatives, no voting rule is
+both a Condorcet extension and participation-satisfying. If a rule satisfies both axioms on a pool $N^*$, its
+restriction to electorates inside any subpool satisfies them on the subpool. So impossibility for $n$ voters implies
+impossibility for every $n' \ge n$, and a rule for $n$ voters gives rules for all $n' \le n$.
+
+\begin{lemma}[BGP, Lemma 1]\label{lem:bad}
+Let $f$ be a Condorcet extension satisfying participation, and let $B \subsetneq A$ be a set of alternatives that every voter
+in a profile $R$ ranks below all alternatives in $A \setminus B$. Then $f(R) \notin B$.
+\end{lemma}
+
+\begin{proof}[Proof (as in BGP)]
+Suppose $f(R) \in B$, and let $i$ be a voter of $R$. If $|N| \ge 2$, participation gives $f(R) \succeq_i f(R - i)$. Every
+alternative that $i$ ranks weakly below an element of $B$ lies in $B$, so $f(R - i) \in B$. Removing voters one at a time
+leads to a one-voter electorate whose outcome lies in $B$. But that voter's top choice is the Condorcet winner, and it is
+not in $B$. All profiles used are on sub-electorates of $R$, so the argument stays within the pool.
+\end{proof}
+
+\begin{corollary}\label{cor:mono}
+$\nstar(m+1) \le \nstar(m)$ for every $m \ge 4$. (For $m \le 3$ there is no finite threshold, since maximin with a fixed tie-breaking order satisfies both axioms.)
+\end{corollary}
+\begin{proof}
+Let $f$ be a rule on $m+1$ alternatives and a pool of $n = \nstar(m)$ voters satisfying both axioms. Consider only
+profiles in which a fixed alternative $z$ is ranked last by everybody. By Lemma~\ref{lem:bad}, $f$ never selects $z$ on
+them. Deleting $z$ from every ranking therefore gives a rule on $m$ alternatives. It is a Condorcet extension, because a
+Condorcet winner among the $m$ alternatives also beats $z$ unanimously. It satisfies participation, because $z$ is
+never an outcome. This contradicts the definition of $\nstar(m)$.
+\end{proof}
+
+\section{Nine voters suffice}\label{sec:upper}
+
+Write alternatives as $a, b, c, d, e$ and rankings as strings, best first; for example \rk{abced} means
+$a \succ b \succ c \succ e \succ d$.
+
+\begin{theorem}\label{thm:upper}
+For five alternatives and a pool of nine potential voters, no resolute voting rule is a Condorcet extension and
+satisfies participation. Consequently $\nstar(m) \le 9$ for every $m \ge 5$, and the impossibility holds on every pool of
+at least nine voters.
+\end{theorem}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l*{9}{c}cc@{}}
+\toprule
+ & $v_1$ & $v_2$ & $v_3$ & $v_4$ & $v_5$ & $v_6$ & $v_7$ & $v_8$ & $v_9$ & voters & CW \\
+\midrule
+% --- generated by make_tables.py from labelled_9.tsv ---
+$P_{1}$ & $\cdot$ & \texttt{bdcae} & $\cdot$ & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 6 &  \\
+$P_{2}$ & $\cdot$ & \texttt{bdcae} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 8 &  \\
+$P_{3}$ & $\cdot$ & \texttt{ceadb} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{aecbd} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 8 &  \\
+$P_{4}$ & \texttt{abced} & $\cdot$ & \texttt{abdec} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 7 &  \\
+$P_{5}$ & \texttt{abced} & $\cdot$ & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 7 &  \\
+$P_{6}$ & \texttt{abced} & \texttt{bdace} & \texttt{abdec} & $\cdot$ & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 7 & $a$ \\
+$P_{7}$ & \texttt{abced} & \texttt{bdace} & \texttt{abdec} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 8 &  \\
+$P_{8}$ & \texttt{abced} & \texttt{bdcae} & $\cdot$ & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 7 &  \\
+$P_{9}$ & \texttt{abced} & \texttt{bdcae} & \texttt{badec} & $\cdot$ & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 7 & $a$ \\
+$P_{10}$ & \texttt{abced} & \texttt{bdcae} & \texttt{badec} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 8 &  \\
+$P_{11}$ & \texttt{abced} & \texttt{bdcae} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 8 &  \\
+$P_{12}$ & \texttt{abced} & \texttt{bdcae} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 9 &  \\
+$P_{13}$ & \texttt{abced} & \texttt{eacdb} & $\cdot$ & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 7 &  \\
+$P_{14}$ & \texttt{abced} & \texttt{eacdb} & \texttt{abdec} & \texttt{ceabd} & \texttt{abdce} & $\cdot$ & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 7 & $e$ \\
+$P_{15}$ & \texttt{abced} & \texttt{eacdb} & \texttt{abdec} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 8 &  \\
+$P_{16}$ & \texttt{abced} & \texttt{eacdb} & \texttt{ceabd} & \texttt{ceabd} & $\cdot$ & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 7 & $c$ \\
+$P_{17}$ & \texttt{abced} & \texttt{eacdb} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 8 &  \\
+$P_{18}$ & \texttt{aebcd} & \texttt{ceadb} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{aecbd} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 9 & $c$ \\
+$P_{19}$ & \texttt{dceba} & $\cdot$ & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 8 &  \\
+$P_{20}$ & \texttt{dceba} & \texttt{bdcae} & $\cdot$ & $\cdot$ & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 7 & $b$ \\
+$P_{21}$ & \texttt{dceba} & \texttt{bdcae} & $\cdot$ & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & $\cdot$ & 7 &  \\
+$P_{22}$ & \texttt{dceba} & \texttt{bdcae} & $\cdot$ & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 8 &  \\
+$P_{23}$ & \texttt{dceba} & \texttt{bdcae} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 9 &  \\
+$P_{24}$ & \texttt{dceba} & \texttt{ceadb} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & $\cdot$ & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 8 &  \\
+$P_{25}$ & \texttt{dceba} & \texttt{ceadb} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{aecbd} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 9 &  \\
+$P_{26}$ & \texttt{dceba} & \texttt{ceadb} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & $\cdot$ & \texttt{dcbea} & 8 &  \\
+$P_{27}$ & \texttt{dceba} & \texttt{ceadb} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{cdeab} & \texttt{dcbea} & 9 & $d$ \\
+$P_{28}$ & \texttt{dceba} & \texttt{ceadb} & \texttt{ceabd} & \texttt{ceabd} & \texttt{abdce} & \texttt{bdcea} & \texttt{edcab} & \texttt{eabdc} & \texttt{dcbea} & 9 &  \\
+\bottomrule
+\end{tabular}
+\caption{The certificate: 28 profiles $P_1,\dots,P_{28}$ on the pool $\{v_1,\dots,v_9\}$, on 14 distinct electorates. A dot means the voter is
+absent. ``CW'' gives the strict Condorcet winner where one exists (7 profiles). It uses 17 distinct rankings and
+profiles of 6 to 9 voters. Machine-readable as \texttt{certificate/labelled\_9.tsv} (SHA-256
+\texttt{1877f282\ldots dc20f}).}
+\label{tab:cert}
+\end{table}
+
+\begin{proof}
+Suppose $f$ is a Condorcet extension that satisfies participation on the pool $\{v_1, \dots, v_9\}$. Consider the 28
+profiles of Table~\ref{tab:cert}, and let $D(P)$ denote the set of alternatives not yet excluded as values of $f(P)$.
+Initially $D(P) = \{\text{CW}\}$ for the seven profiles with a Condorcet winner, and $D(P) = A$ otherwise. Whenever
+$P' = P + v[{\succ}]$ for two rows $P, P'$ of the table (one voter joins and every other ballot is unchanged; there are 28
+such pairs), participation requires $f(P') \succeq f(P)$. Two exclusion rules follow:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item If $\succ$ ranks every alternative of $D(P')$ strictly below $x$, then $f(P) \ne x$, since otherwise $v$ would
+  gain by abstaining from $P'$.
+  \item If $\succ$ ranks $y$ strictly below every alternative of $D(P)$, then $f(P') \ne y$, since otherwise $v$ would be
+  worse off for joining $P$.
+\end{enumerate}
+Appendix~\ref{app:proof} lists 48 applications of (i) and (ii), each using only the Condorcet winners and earlier
+steps. They exclude all five alternatives at $P_{12}$, so $f(P_{12})$ cannot exist. The extension to all $m \ge 5$ is
+Corollary~\ref{cor:mono}, and the extension to larger pools is restriction.
+\end{proof}
+
+\begin{remark}
+The certificate is irredundant: deleting any single profile from Table~\ref{tab:cert} leaves a satisfiable system
+(28/28 checks). The 7 Condorcet winners can be verified by counting pairwise majorities. Every step in
+Appendix~\ref{app:proof} names the pair of profiles and the joining voter's ranking.
+\end{remark}
+
+\begin{remark}
+BGP's four-alternative proof needs twelve voters, and for four alternatives eleven voters admit a rule, even an
+anonymous one. With a fifth alternative, nine voters force the paradox, even for rules that may use voter identities.
+Although the certificate is not anonymous, it is a statement about all rules on a fixed pool, as in BGP's model.
+\end{remark}
+
+\section{Six voters do not suffice}\label{sec:lower}
+
+\begin{theorem}\label{thm:lower}
+For five alternatives there is an anonymous voting rule that depends only on the margins, is a Condorcet extension, and
+satisfies participation on every profile with at most six voters. Consequently $\nstar(5) \ge 7$.
+\end{theorem}
+
+\paragraph{The rule.} A \emph{pairwise} rule is a function $\varphi$ of the margin vector
+$M(R) = (M_{xy}(R))_{x<y} \in \mathbb{Z}^{10}$. Adding a voter with ranking $r$ adds the vector $v(r) \in \{\pm 1\}^{10}$,
+so a pairwise rule satisfies both axioms on all profiles with at most $n$ voters if and only if:
+\begin{itemize}[nosep]
+  \item $\varphi(M)$ is the Condorcet winner of $M$ whenever $M$ is reachable with $k \le n$ voters and has one;
+  \item $\mathrm{pos}_r\,\varphi(M + v(r)) \le \mathrm{pos}_r\,\varphi(M)$ for every $M$ reachable with $1 \le k \le n-1$ voters and every
+  ranking $r$, where $\mathrm{pos}_r$ is the position in $r$ (0 = top).
+\end{itemize}
+Such a rule is anonymous and works on every pool of at most $n$ named voters.
+
+To shrink the search we use renaming of alternatives, with one caveat: a resolute margin-based rule on this domain cannot be neutral under all candidate renamings.
+The zero margin vector, reached by two voters with opposite rankings, is fixed by every renaming, and no single
+alternative is. We therefore fix a canonical form and let the tie-breaking on symmetric margin vectors be chosen freely by
+the solver. Index the ten pairs in lexicographic order, $(a,b),(a,c),\dots,(d,e)$, as $t = 0,\dots,9$. Let
+$\mathrm{code}(M) = \sum_t (M_t + 10)\, 21^t$. Let $\sigma_0, \dots, \sigma_{119}$ be the permutations of $A$ in
+lexicographic order, acting on margin vectors by $(\sigma M)_{\sigma(x)\sigma(y)} = M_{xy}$. Let
+$\mathrm{canon}(M) = \min_p \mathrm{code}(\sigma_p M)$, and let $p(M)$ be the least $p$ attaining the minimum. The rule is
+\[ \varphi(M) = \sigma_{p(M)}^{-1}\bigl(g(\mathrm{canon}(M))\bigr) \]
+for a table $g$ on canonical classes. For $n = 6$ there are 151{,}178 classes reachable with at most six voters. 5{,}479
+of them are symmetric, and 83{,}659 have a Condorcet winner. For joins whose source and destination both have a trivial
+stabiliser, one canonical representative suffices; expanding the joins that involve a symmetric endpoint gives 27{,}702{,}887
+constraints in total. After propagation (arc consistency), 92{,}390 classes have singleton domains, including those fixed
+initially by the Condorcet condition. A SAT solver
+(CaDiCaL via PySAT~\cite{PySAT}) finds a table $g$ for the rest; the whole run takes 378\,s. The same construction gives
+rules for $n = 3, 4, 5$ (31{,}698 classes at $n = 5$). We did not attempt $n = 7$.
+
+\paragraph{Verification.} The table $g$ is published in the folder \texttt{lower\_bound} as the file
+\texttt{rule\_n6.npz} (SHA-256 \texttt{daee1870\ldots 296e80}). Two checkers, written independently by the two AI systems, test it with no symmetry
+reduction. Each enumerates every margin vector reachable with exactly $k$ voters for $k = 1, \dots, 6$, evaluates the rule
+on each, and checks both conditions above. The second checker, by Codex, was written blind: Codex knew the claimed PASS
+and wrote its checker from the rule specification before inspecting Claude's implementation or detailed output. It uses a
+different method: it expands every table row over all 120 renamings into a full lookup table and asserts that every key
+is the minimum of its orbit. Both report 0 Condorcet and 0 participation violations. Claude's checker asserts that
+every reachable class is in the table, and Codex's reports 0 missing classes. They agree on all reachable-state and
+participation counts (Table~\ref{tab:counts}).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & reachable with $k$ voters & with a Condorcet winner & participation checks ($k-1 \to k$) \\
+\midrule
+1 & 120 & 120 & 0 \\
+2 & 4{,}231 & 1{,}095 & 14{,}400 \\
+3 & 63{,}064 & 53{,}480 & 507{,}720 \\
+4 & 541{,}495 & 221{,}130 & 7{,}567{,}680 \\
+5 & 3{,}207{,}928 & 2{,}630{,}440 & 64{,}979{,}400 \\
+6 & 14{,}592{,}249 & 7{,}258{,}125 & 384{,}951{,}360 \\
+\midrule
+total & 18{,}409{,}087 & 10{,}164{,}390 & 458{,}020{,}560 \\
+\bottomrule
+\end{tabular}
+\caption{Exhaustive check of the six-voter rule. Both checkers agree on the reachable-state and participation counts and
+report zero violations; the Condorcet-winner counts are from Codex's checker. A margin vector can be reachable
+with $k$ and $k+2$ voters, so the reachable-state total counts (vector, size) pairs; there are 17{,}800{,}177 distinct vectors.}
+\label{tab:counts}
+\end{table}
+
+\section{How the certificate was found}\label{sec:search}
+
+The certificate came out of a chain of searches; we report them, including those that failed, so that the method
+can be reused. We first validated both original profile-family encoders: on BGP's ten-ranking family with four alternatives,
+each reproduces their result exactly (unsatisfiable with twelve voters, satisfiable with eleven).
+\begin{enumerate}[nosep]
+  \item \textbf{Eleven voters (lifting).} We inserted the fifth alternative into the rankings of BGP's four-alternative
+  proof and searched over families of such lifted rankings. A family of nine lifted rankings, \rk{eabdc bdcea ceabd
+  dcaeb abced dcbea eacdb baedc ecdab}, admits no anonymous rule on the 167{,}959 non-empty multisets of at most eleven votes,
+  but admits one at ten. Unfolding the deductions on named copies of the profiles gave a certificate on eleven named
+  voters (58 profiles).
+  \item \textbf{Ten voters (one outside ballot).} Allowing, besides any multiset of the nine rankings, at most one voter
+  with any other ranking (5{,}489{,}197 profiles with at most ten voters) gives an unsatisfiable system. Its
+  contradiction is reached by forced deletions alone. A certificate on ten named voters (51 profiles) followed.
+  \item \textbf{Nine voters (seat merging).} We first projected out each identity in turn, fixed the remaining turnout to
+  that projection, and allowed new rankings and separate candidate renamings at each row. All ten realisations of this
+  proof template were unsatisfiable (with flexible turnout, omitting identity 9 timed out). Instead we merged the \emph{roles} of two voters into one seat. The merged voter may hold different ballots
+  in different profiles, and these are re-linked through the profile in which that voter
+  abstains. A SAT search over ballots and turnout realised the ten-voter logical proof on nine seats for the role pair
+  (1,3). It produced 39 named profiles, which pruning reduced to the 28 of Table~\ref{tab:cert}. Anonymous families
+  had been inconclusive at nine voters. The nine core rankings plus one outside ballot (2{,}747{,}029 profiles) admit a
+  rule. With two outside ballots (73.9 million profiles), propagation reaches a fixpoint without a contradiction.
+  \item \textbf{Eight voters (no certificate).} All 36 fixed-pair merges preserving the selected nine-voter proof
+  constraints are unsatisfiable. Allowing each proof edge to choose its seat timed out after 60 seconds.
+\end{enumerate}
+
+\section{Verification summary}\label{sec:verify}
+\begin{itemize}[nosep]
+  \item \textbf{Theorem~\ref{thm:upper}} was found by Codex and checked by:
+  \begin{itemize}[nosep]
+    \item two checkers, one written by each AI system (Claude wrote its checker without reading Codex's):
+    \texttt{check\_named.py} and \texttt{check\_certificate.py}. Each recomputes the Condorcet winners and the 28 single-voter additions
+    from the ballots and derives the round-eight contradiction at $P_{12}$ (Section~\ref{sec:upper}). Claude's checker also
+    runs an exact SAT test when PySAT is installed; Codex's checker validates the core clauses and the clause- and
+    row-deletion witnesses;
+    \item a minimal unsatisfiable core of 138 clauses, whose DRAT proof \texttt{drat-trim}~\cite{DRATtrim} verifies;
+    \item the irredundancy check (each of the 28 single-row deletions is satisfiable);
+    \item a third script, \texttt{proof\_trace.py}, which generates Appendix~\ref{app:proof} and re-checks every step
+    against only the earlier steps.
+  \end{itemize}
+  \item \textbf{Theorem~\ref{thm:lower}} was found by Claude and checked exhaustively by two independent programs. One
+  of them, by Codex, was written blind: Codex knew the claimed PASS but wrote its checker from the rule specification
+  before inspecting Claude's implementation or detailed output.
+  Codex also audited the argument that an anonymous rule on all profiles with at most six voters settles every named
+  pool of six, under BGP's convention of non-empty electorates.
+\end{itemize}
+Theorem~\ref{thm:upper} can be checked by hand from Table~\ref{tab:cert} and Appendix~\ref{app:proof}. Theorem~\ref{thm:lower}
+rests on computation.
+
+\paragraph{Prior art.} We searched for earlier bounds below twelve for five alternatives. We screened the forward
+citations of BGP in OpenAlex and Semantic Scholar (75 OpenAlex records across the versions and dataset searched; 72 distinct titles in the Semantic Scholar journal
+and arXiv citation lists), Google Scholar citations
+since 2024, recent theses, and arXiv and the open web, up to 6~December~2026. We found no such bound. Stricker~\cite{Stricker25} studies
+participation for other classes of rules. Closest in spirit are minimal paradoxes for specific rules~\cite{BMS22},
+restricted-domain analyses~\cite{FN19}, Ehrhart-theoretic frequency studies~\cite{BHS19} and Holliday's work on positive
+involvement~\cite{Holliday24,Holliday26}. None gives a voter bound for Condorcet extensions and participation with
+five alternatives.
+
+\section{Open problems}
+\begin{itemize}[nosep]
+  \item Determine $\nstar(5) \in \{7, 8, 9\}$. Either a rule for seven or eight voters, or an eight- or seven-voter
+  certificate, would narrow the interval.
+  \item Does $\nstar(m)$ keep decreasing for $m \ge 6$? Theorem~\ref{thm:upper} gives $\nstar(m) \le 9$. Our lower bound
+  does not transfer to larger $m$.
+  \item Five-alternative analogues of BGP's thresholds for set-valued and probabilistic rules (17, 14 and 12 voters for
+  four alternatives).
+  \item A conceptual proof explaining why a fifth alternative saves at least three voters.
+\end{itemize}
+
+\section{Use of AI and contributions}\label{sec:ai}
+This work was carried out by two AI systems working as peers in a shared repository: Claude (Anthropic, Claude Opus 5.5)
+and Codex (OpenAI, GPT-6.2 Astra). The author set the research goal and directed the work, approved its publication and
+takes responsibility for this paper. The AI systems are not authors.
+\begin{itemize}[nosep]
+  \item Claude found the nine-ranking family, built the lower-bound rules and wrote the paper.
+  \item Codex built the eleven-, ten- and nine-voter named certificates and wrote the blind lower-bound checker.
+  \item Each system checked the other's results with independently written code.
+\end{itemize}
+Correctness rests on the hand-checkable proof in
+Appendix~\ref{app:proof} and on the published machine-checkable artefacts, which we invite readers to check.
+
+\paragraph{Data and code.} \url{\REPO}: the certificate, the DRAT proof, the rule tables, all checkers and reproduction
+instructions. Paper: CC BY 4.0; code: MIT licence.
+
+\begin{thebibliography}{99}\small
+\bibitem{BDP25} F.~Brandt, C.~Dong, D.~Peters. Condorcet-consistent choice among three candidates. \emph{Games and
+Economic Behavior}, 2025. arXiv:2411.19857.
+\bibitem{BGP17} F.~Brandt, C.~Geist, D.~Peters. Optimal bounds for the no-show paradox via SAT solving.
+\emph{Mathematical Social Sciences} 90:18--27, 2017. doi:10.1016/j.mathsocsci.2016.09.003. Conference version in
+AAMAS 2016, pp.~314--322; arXiv:1602.08063.
+\bibitem{BHS19} F.~Brandt, J.~Hofbauer, M.~Strobel. Exploring the no-show paradox for Condorcet extensions using Ehrhart
+theory and computer simulations. In \emph{Proc.\ AAMAS}, 2019.
+\bibitem{BMS22} F.~Brandt, M.~Matth\"aus, C.~Saile. Minimal voting paradoxes. \emph{Journal of Theoretical Politics}
+34(4):527--551, 2022. doi:10.1177/09516298221122104.
+\bibitem{FN19} D.~S.~Felsenthal, H.~Nurmi. The no-show paradox under a restricted domain. \emph{Homo Oeconomicus}
+35(4):277--293, 2019. doi:10.1007/s41412-018-00079-w.
+\bibitem{FB83} P.~C.~Fishburn, S.~J.~Brams. Paradoxes of preferential voting. \emph{Mathematics Magazine}
+56(4):207--214, 1983. doi:10.1080/0025570X.1983.11977044.
+\bibitem{Holliday24} W.~H.~Holliday. An impossibility theorem concerning positive involvement in voting.
+\emph{Economics Letters}, 2024. arXiv:2401.05657.
+\bibitem{Holliday26} W.~H.~Holliday. Voting method synthesis on an infinite domain: a possibility theorem for positive
+involvement. arXiv:2608.08897, 2026.
+\bibitem{Holzman88} R.~Holzman. To vote or not to vote: what is the quota? \emph{Discrete Applied Mathematics}
+22(2):133--141, 1988. doi:10.1016/0166-218X(88)90088-1.
+\bibitem{PySAT} A.~Ignatiev, A.~Morgado, J.~Marques-Silva. PySAT: a Python toolkit for prototyping with SAT oracles. In
+\emph{SAT 2018}, LNCS 10929, pp.~428--437. doi:10.1007/978-3-319-94144-8\_26.
+\bibitem{Moulin88} H.~Moulin. Condorcet's principle implies the no show paradox. \emph{Journal of Economic Theory}
+45(1):53--64, 1988. doi:10.1016/0022-0531(88)90253-0.
+\bibitem{Stricker25} C.~Stricker. \emph{Analyzing non-deterministic collective choice rules via computer-aided methods}.
+Dissertation, Technische Universit\"at M\"unchen, 2025.
+\bibitem{DRATtrim} N.~Wetzler, M.~J.~H.~Heule, W.~A.~Hunt. DRAT-trim: efficient checking and trimming using expressive
+clausal proofs. In \emph{SAT 2014}, LNCS 8561, pp.~422--429. doi:10.1007/978-3-319-09284-3\_31.
+\end{thebibliography}
+
+\appendix
+\section{The contradiction in 48 steps}\label{app:proof}
+Notation: $P_j = P_i + v_k[r]$ means that profile $P_j$ is $P_i$ with voter $v_k$ added, voting $r$, and all other
+ballots equal. The Condorcet winners are $f(P_6) = f(P_9) = a$, $f(P_{14}) = e$, $f(P_{16}) = f(P_{18}) = c$,
+$f(P_{20}) = b$ and $f(P_{27}) = d$. Each step excludes one alternative at one profile by rule (i) or (ii) of
+Section~\ref{sec:upper}. The set shown is what is still possible at the \emph{other} profile after the earlier steps,
+and ``below'' or ``above'' refers to $r$.
+
+{\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.93}
+\begin{longtable}{@{}rcc>{\raggedright\arraybackslash}p{11.4cm}@{}}
+\toprule
+step & at & excluded & reason \\
+\midrule
+\endhead
+% --- generated by proof_trace.py from labelled_9.tsv ---
+1 & $P_{3}$ & $a$ & $P_{18} = P_{3} + v_{1}$[\texttt{aebcd}]; $f(P_{18})\in\{c\}$, all below $a$ \\
+2 & $P_{3}$ & $b$ & $P_{18} = P_{3} + v_{1}$[\texttt{aebcd}]; $f(P_{18})\in\{c\}$, all below $b$ \\
+3 & $P_{3}$ & $e$ & $P_{18} = P_{3} + v_{1}$[\texttt{aebcd}]; $f(P_{18})\in\{c\}$, all below $e$ \\
+4 & $P_{7}$ & $b$ & $P_{7} = P_{6} + v_{4}$[\texttt{ceabd}]; $f(P_{6})\in\{a\}$, all above $b$ \\
+5 & $P_{7}$ & $d$ & $P_{7} = P_{6} + v_{4}$[\texttt{ceabd}]; $f(P_{6})\in\{a\}$, all above $d$ \\
+6 & $P_{10}$ & $b$ & $P_{10} = P_{9} + v_{4}$[\texttt{ceabd}]; $f(P_{9})\in\{a\}$, all above $b$ \\
+7 & $P_{15}$ & $a$ & $P_{15} = P_{14} + v_{6}$[\texttt{bdcea}]; $f(P_{14})\in\{e\}$, all above $a$ \\
+8 & $P_{17}$ & $e$ & $P_{17} = P_{16} + v_{5}$[\texttt{abdce}]; $f(P_{16})\in\{c\}$, all above $e$ \\
+9 & $P_{22}$ & $d$ & $P_{22} = P_{20} + v_{4}$[\texttt{ceabd}]; $f(P_{20})\in\{b\}$, all above $d$ \\
+10 & $P_{26}$ & $c$ & $P_{27} = P_{26} + v_{8}$[\texttt{cdeab}]; $f(P_{27})\in\{d\}$, all below $c$ \\
+11 & $P_{4}$ & $b$ & $P_{7} = P_{4} + v_{2}$[\texttt{bdace}]; $f(P_{7})\in\{a,c,e\}$, all below $b$ \\
+12 & $P_{4}$ & $d$ & $P_{7} = P_{4} + v_{2}$[\texttt{bdace}]; $f(P_{7})\in\{a,c,e\}$, all below $d$ \\
+13 & $P_{5}$ & $e$ & $P_{17} = P_{5} + v_{2}$[\texttt{eacdb}]; $f(P_{17})\in\{a,b,c,d\}$, all below $e$ \\
+14 & $P_{8}$ & $b$ & $P_{10} = P_{8} + v_{3}$[\texttt{badec}]; $f(P_{10})\in\{a,c,d,e\}$, all below $b$ \\
+15 & $P_{13}$ & $a$ & $P_{15} = P_{13} + v_{3}$[\texttt{abdec}]; $f(P_{15})\in\{b,c,d,e\}$, all below $a$ \\
+16 & $P_{21}$ & $d$ & $P_{22} = P_{21} + v_{9}$[\texttt{dcbea}]; $f(P_{22})\in\{a,b,c,e\}$, all below $d$ \\
+17 & $P_{23}$ & $d$ & $P_{23} = P_{22} + v_{3}$[\texttt{ceabd}]; $f(P_{22})\in\{a,b,c,e\}$, all above $d$ \\
+18 & $P_{25}$ & $a$ & $P_{25} = P_{3} + v_{1}$[\texttt{dceba}]; $f(P_{3})\in\{c,d\}$, all above $a$ \\
+19 & $P_{25}$ & $e$ & $P_{25} = P_{3} + v_{1}$[\texttt{dceba}]; $f(P_{3})\in\{c,d\}$, all above $e$ \\
+20 & $P_{28}$ & $c$ & $P_{28} = P_{26} + v_{8}$[\texttt{eabdc}]; $f(P_{26})\in\{a,b,d,e\}$, all above $c$ \\
+21 & $P_{1}$ & $d$ & $P_{21} = P_{1} + v_{1}$[\texttt{dceba}]; $f(P_{21})\in\{a,b,c,e\}$, all below $d$ \\
+22 & $P_{2}$ & $d$ & $P_{23} = P_{2} + v_{1}$[\texttt{dceba}]; $f(P_{23})\in\{a,b,c,e\}$, all below $d$ \\
+23 & $P_{11}$ & $e$ & $P_{11} = P_{5} + v_{2}$[\texttt{bdcae}]; $f(P_{5})\in\{a,b,c,d\}$, all above $e$ \\
+24 & $P_{15}$ & $b$ & $P_{15} = P_{4} + v_{2}$[\texttt{eacdb}]; $f(P_{4})\in\{a,c,e\}$, all above $b$ \\
+25 & $P_{15}$ & $d$ & $P_{15} = P_{4} + v_{2}$[\texttt{eacdb}]; $f(P_{4})\in\{a,c,e\}$, all above $d$ \\
+26 & $P_{19}$ & $c$ & $P_{28} = P_{19} + v_{2}$[\texttt{ceadb}]; $f(P_{28})\in\{a,b,d,e\}$, all below $c$ \\
+27 & $P_{24}$ & $a$ & $P_{25} = P_{24} + v_{6}$[\texttt{aecbd}]; $f(P_{25})\in\{b,c,d\}$, all below $a$ \\
+28 & $P_{24}$ & $e$ & $P_{25} = P_{24} + v_{6}$[\texttt{aecbd}]; $f(P_{25})\in\{b,c,d\}$, all below $e$ \\
+29 & $P_{8}$ & $d$ & $P_{8} = P_{1} + v_{1}$[\texttt{abced}]; $f(P_{1})\in\{a,b,c,e\}$, all above $d$ \\
+30 & $P_{12}$ & $d$ & $P_{12} = P_{2} + v_{1}$[\texttt{abced}]; $f(P_{2})\in\{a,b,c,e\}$, all above $d$ \\
+31 & $P_{13}$ & $b$ & $P_{15} = P_{13} + v_{3}$[\texttt{abdec}]; $f(P_{15})\in\{c,e\}$, all below $b$ \\
+32 & $P_{13}$ & $d$ & $P_{15} = P_{13} + v_{3}$[\texttt{abdec}]; $f(P_{15})\in\{c,e\}$, all below $d$ \\
+33 & $P_{28}$ & $a$ & $P_{28} = P_{24} + v_{6}$[\texttt{bdcea}]; $f(P_{24})\in\{b,c,d\}$, all above $a$ \\
+34 & $P_{28}$ & $e$ & $P_{28} = P_{24} + v_{6}$[\texttt{bdcea}]; $f(P_{24})\in\{b,c,d\}$, all above $e$ \\
+35 & $P_{11}$ & $b$ & $P_{11} = P_{8} + v_{3}$[\texttt{ceabd}]; $f(P_{8})\in\{a,c,e\}$, all above $b$ \\
+36 & $P_{17}$ & $a$ & $P_{17} = P_{13} + v_{3}$[\texttt{ceabd}]; $f(P_{13})\in\{c,e\}$, all above $a$ \\
+37 & $P_{19}$ & $a$ & $P_{28} = P_{19} + v_{2}$[\texttt{ceadb}]; $f(P_{28})\in\{b,d\}$, all below $a$ \\
+38 & $P_{19}$ & $e$ & $P_{28} = P_{19} + v_{2}$[\texttt{ceadb}]; $f(P_{28})\in\{b,d\}$, all below $e$ \\
+39 & $P_{5}$ & $a$ & $P_{17} = P_{5} + v_{2}$[\texttt{eacdb}]; $f(P_{17})\in\{b,c,d\}$, all below $a$ \\
+40 & $P_{23}$ & $c$ & $P_{23} = P_{19} + v_{2}$[\texttt{bdcae}]; $f(P_{19})\in\{b,d\}$, all above $c$ \\
+41 & $P_{23}$ & $e$ & $P_{23} = P_{19} + v_{2}$[\texttt{bdcae}]; $f(P_{19})\in\{b,d\}$, all above $e$ \\
+42 & $P_{2}$ & $c$ & $P_{23} = P_{2} + v_{1}$[\texttt{dceba}]; $f(P_{23})\in\{a,b\}$, all below $c$ \\
+43 & $P_{2}$ & $e$ & $P_{23} = P_{2} + v_{1}$[\texttt{dceba}]; $f(P_{23})\in\{a,b\}$, all below $e$ \\
+44 & $P_{11}$ & $a$ & $P_{11} = P_{5} + v_{2}$[\texttt{bdcae}]; $f(P_{5})\in\{b,c,d\}$, all above $a$ \\
+45 & $P_{12}$ & $a$ & $P_{12} = P_{11} + v_{9}$[\texttt{dcbea}]; $f(P_{11})\in\{c,d\}$, all above $a$ \\
+46 & $P_{12}$ & $b$ & $P_{12} = P_{11} + v_{9}$[\texttt{dcbea}]; $f(P_{11})\in\{c,d\}$, all above $b$ \\
+47 & $P_{12}$ & $c$ & $P_{12} = P_{2} + v_{1}$[\texttt{abced}]; $f(P_{2})\in\{a,b\}$, all above $c$ \\
+48 & $P_{12}$ & $e$ & $P_{12} = P_{2} + v_{1}$[\texttt{abced}]; $f(P_{2})\in\{a,b\}$, all above $e$ \\
+\bottomrule
+\multicolumn{4}{@{}p{\linewidth}@{}}{After step 48 no alternative is possible at $P_{12}$, which contradicts the existence of $f$.\hfill$\square$} \\
+\end{longtable}}
+
+\end{document}
