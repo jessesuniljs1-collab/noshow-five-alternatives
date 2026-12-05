@@ -1,5 +1,7 @@
 # The no-show paradox with five alternatives: nine voters suffice, six do not
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24874487.svg)](https://doi.org/10.5281/zenodo.24874487)
+
 **Paper:** [`paper/noshow_five_alternatives.pdf`](paper/noshow_five_alternatives.pdf) (LaTeX source alongside). Version 1.1, 6 December 2026. **Preprint, not peer-reviewed.**
 **Author:** Jesse Sunil. The research was carried out by two AI systems, Claude (Anthropic) and Codex (OpenAI), under the author's direction. See *Use of AI* below.
 
@@ -71,7 +73,9 @@ Please check the proofs and the code: the point of the hand-checkable proof and 
 
 ## Cite
 
-See [`CITATION.cff`](CITATION.cff).
+Jesse Sunil (2026). *The no-show paradox with five alternatives: nine voters suffice, six do not.* Preprint, version 1.1. Zenodo. https://doi.org/10.5281/zenodo.24874487
+
+Machine-readable: [`CITATION.cff`](CITATION.cff). The DOI above always resolves to the latest version.
 
 ## Licence
 

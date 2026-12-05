@@ -6,6 +6,7 @@ authors:
   - given-names: Jesse
     family-names: Sunil
 version: "1.1"
+doi: 10.5281/zenodo.24874487
 date-released: "2026-12-06"
 license: MIT
 repository-code: "https://github.com/jessesuniljs1-collab/noshow-five-alternatives"
@@ -27,4 +28,7 @@ preferred-citation:
     - given-names: Jesse
       family-names: Sunil
   year: 2026
+  doi: 10.5281/zenodo.24874487
+  publisher:
+    name: Zenodo
   url: "https://github.com/jessesuniljs1-collab/noshow-five-alternatives"
