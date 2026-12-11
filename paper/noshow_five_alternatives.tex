@@ -25,8 +25,8 @@
 
 \title{The no-show paradox with five alternatives:\\ nine voters suffice, six do not}
 \author{\AUTHOR\thanks{The research reported here was carried out by two AI systems, Claude (Anthropic) and Codex (OpenAI),
-under the author's direction; see Section~\ref{sec:ai}. All certificates, rule tables and checkers are at \url{\REPO}.}}
-\date{6 December 2026 \quad (version 1.1)}
+under the author's direction; see Section~\ref{sec:ai}. All certificates, rule tables and checkers are at \url{\REPO}. ORCID: \url{https://orcid.org/0009-0004-9419-5159}.}}
+\date{Version 1.2, 11 December 2026 \quad (original manuscript dated 6 December 2026)}
 
 \begin{document}
 \maketitle
@@ -77,7 +77,8 @@ holds for the threshold restricted to anonymous rules.
 \paragraph{Proofs.} Theorem~\ref{thm:upper} is proved by a finite certificate (Table~\ref{tab:cert}). Its contradiction
 follows from the two axioms in 48 steps, each of which compares two profiles that differ by one voter
 (Appendix~\ref{app:proof}). No computer is needed to check it. The certificate was also checked by two independently
-written programs and by a DRAT proof checker. Theorem~\ref{thm:lower} is computer-assisted. A rule table with 151{,}178
+written programs and by a DRAT proof checker, and it is formally verified in the Lean~4 proof assistant~\cite{Lean4}
+(Section~\ref{sec:verify}). Theorem~\ref{thm:lower} is computer-assisted. A rule table with 151{,}178
 entries was checked against every one of the 18{,}409{,}087 reachable (margin vector, electorate size) pairs and
 458{,}020{,}560 participation constraints. Two independently written checkers did this, one of them blind.
 
@@ -315,7 +316,16 @@ each reproduces their result exactly (unsatisfiable with twelve voters, satisfia
     \item a minimal unsatisfiable core of 138 clauses, whose DRAT proof \texttt{drat-trim}~\cite{DRATtrim} verifies;
     \item the irredundancy check (each of the 28 single-row deletions is satisfiable);
     \item a third script, \texttt{proof\_trace.py}, which generates Appendix~\ref{app:proof} and re-checks every step
-    against only the earlier steps.
+    against only the earlier steps;
+    \item a formal proof in Lean~4~\cite{Lean4} (\texttt{lean/NoShow9.lean}, added in version 1.2). It uses core Lean only, with
+    no external libraries and no \texttt{native\_decide}. Its statement is Theorem~\ref{thm:upper} for the nine-voter
+    pool: no function from labelled profiles to the five alternatives is both Condorcet-consistent and satisfies
+    participation. For this pool the hypotheses are equivalent to BGP's: a rule on non-empty electorates extends to the
+    empty profile by choosing any winner there, and restriction to non-empty electorates recovers a BGP rule. The Lean kernel itself re-checks the certificate: the 7 Condorcet winners, the 28 single-voter
+    additions and every round of forced deletions. The proof depends only on Lean's standard axioms. It was replayed by
+    Lean's \texttt{leanchecker} and by nanoda, a type checker written independently in Rust. Claude wrote the proof.
+    Codex audited the formal statement against the model of Section~\ref{sec:model} and re-checked the proof. The
+    extension to $m \ge 5$ by Lemma~\ref{lem:bad} is not formalized.
   \end{itemize}
   \item \textbf{Theorem~\ref{thm:lower}} was found by Claude and checked exhaustively by two independent programs. One
   of them, by Codex, was written blind: Codex knew the claimed PASS but wrote its checker from the rule specification
@@ -333,7 +343,9 @@ since 2024, recent theses, and arXiv and the open web, up to 6~December~2026. We
 participation for other classes of rules. Closest in spirit are minimal paradoxes for specific rules~\cite{BMS22},
 restricted-domain analyses~\cite{FN19}, Ehrhart-theoretic frequency studies~\cite{BHS19} and Holliday's work on positive
 involvement~\cite{Holliday24,Holliday26}. None gives a voter bound for Condorcet extensions and participation with
-five alternatives.
+five alternatives. Peters' SocialChoiceLean library~\cite{SCLean} formalizes BGP's impossibility using four alternatives and twelve
+potential voters. In revision \texttt{ca72bad}, we found no formalization there of the five-alternative,
+nine-potential-voter impossibility proved here.
 
 \section{Open problems}
 \begin{itemize}[nosep]
@@ -351,15 +363,16 @@ This work was carried out by two AI systems working as peers in a shared reposit
 and Codex (OpenAI, GPT-6.2 Astra). The author set the research goal and directed the work, approved its publication and
 takes responsibility for this paper. The AI systems are not authors.
 \begin{itemize}[nosep]
-  \item Claude found the nine-ranking family, built the lower-bound rules and wrote the paper.
-  \item Codex built the eleven-, ten- and nine-voter named certificates and wrote the blind lower-bound checker.
+  \item Claude found the nine-ranking family, built the lower-bound rules, wrote the paper and wrote the Lean proof.
+  \item Codex built the eleven-, ten- and nine-voter named certificates, wrote the blind lower-bound checker and
+  audited the Lean proof.
   \item Each system checked the other's results with independently written code.
 \end{itemize}
 Correctness rests on the hand-checkable proof in
 Appendix~\ref{app:proof} and on the published machine-checkable artefacts, which we invite readers to check.
 
-\paragraph{Data and code.} \url{\REPO}: the certificate, the DRAT proof, the rule tables, all checkers and reproduction
-instructions. Paper: CC BY 4.0; code: MIT licence.
+\paragraph{Data and code.} \url{\REPO}: the certificate, the DRAT proof, the Lean proof, the rule tables, all checkers
+and reproduction instructions. Paper: CC BY 4.0; code: MIT licence.
 
 \begin{thebibliography}{99}\small
 \bibitem{BDP25} F.~Brandt, C.~Dong, D.~Peters. Condorcet-consistent choice among three candidates. \emph{Games and
@@ -385,6 +398,10 @@ involvement. arXiv:2608.08897, 2026.
 \emph{SAT 2018}, LNCS 10929, pp.~428--437. doi:10.1007/978-3-319-94144-8\_26.
 \bibitem{Moulin88} H.~Moulin. Condorcet's principle implies the no show paradox. \emph{Journal of Economic Theory}
 45(1):53--64, 1988. doi:10.1016/0022-0531(88)90253-0.
+\bibitem{Lean4} L.~de~Moura, S.~Ullrich. The Lean~4 theorem prover and programming language. In \emph{Automated
+Deduction -- CADE 28}, LNCS 12699, pp.~625--635, 2021. doi:10.1007/978-3-030-79876-5\_37.
+\bibitem{SCLean} D.~Peters. SocialChoiceLean: formalization in Lean~4 of axiomatic voting theory results. Software
+repository, \url{https://github.com/DominikPeters/SocialChoiceLean}, accessed 10~December~2026.
 \bibitem{Stricker25} C.~Stricker. \emph{Analyzing non-deterministic collective choice rules via computer-aided methods}.
 Dissertation, Technische Universit\"at M\"unchen, 2025.
 \bibitem{DRATtrim} N.~Wetzler, M.~J.~H.~Heule, W.~A.~Hunt. DRAT-trim: efficient checking and trimming using expressive

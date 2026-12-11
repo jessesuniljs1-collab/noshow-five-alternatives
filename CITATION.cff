@@ -5,9 +5,10 @@ type: software
 authors:
   - given-names: Jesse
     family-names: Sunil
-version: "1.1"
+    orcid: "https://orcid.org/0009-0004-9419-5159"
+version: "1.2"
 doi: 10.5281/zenodo.24874487
-date-released: "2026-12-06"
+date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/jessesuniljs1-collab/noshow-five-alternatives"
 keywords:
@@ -16,17 +17,21 @@ keywords:
   - participation
   - Condorcet extension
   - SAT solving
+  - Lean 4
+  - formal verification
 abstract: >-
   Five alternatives lower the threshold of the no-show paradox. On a pool of nine potential voters no resolute
   Condorcet extension satisfies participation (hand-checkable certificate of 28 profiles), and an anonymous pairwise
   Condorcet extension satisfies participation on all profiles with at most six voters. Hence 7 <= n*(5) <= 9,
-  compared with n*(4) = 12 (Brandt, Geist and Peters, 2017).
+  compared with n*(4) = 12 (Brandt, Geist and Peters, 2017). The nine-voter impossibility is also formally verified
+  in the Lean 4 proof assistant.
 preferred-citation:
   type: unpublished
   title: "The no-show paradox with five alternatives: nine voters suffice, six do not"
   authors:
     - given-names: Jesse
       family-names: Sunil
+      orcid: "https://orcid.org/0009-0004-9419-5159"
   year: 2026
   doi: 10.5281/zenodo.24874487
   publisher:
