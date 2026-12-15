@@ -6,25 +6,33 @@ authors:
   - given-names: Jesse
     family-names: Sunil
     orcid: "https://orcid.org/0009-0004-9419-5159"
+    affiliation: "Independent researcher"
 version: "1.2"
 doi: 10.5281/zenodo.24874487
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24874487
+    description: "All versions (Zenodo)"
+  - type: doi
+    value: 10.5281/zenodo.25088400
+    description: "Version 1.2 (Zenodo)"
 date-released: "2026-12-11"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 repository-code: "https://github.com/jessesuniljs1-collab/noshow-five-alternatives"
+url: "https://jessesuniljs1-collab.github.io/noshow-five-alternatives/"
 keywords:
   - social choice
   - no-show paradox
   - participation
   - Condorcet extension
   - SAT solving
+  - computational social choice
   - Lean 4
   - formal verification
 abstract: >-
-  Five alternatives lower the threshold of the no-show paradox. On a pool of nine potential voters no resolute
-  Condorcet extension satisfies participation (hand-checkable certificate of 28 profiles), and an anonymous pairwise
-  Condorcet extension satisfies participation on all profiles with at most six voters. Hence 7 <= n*(5) <= 9,
-  compared with n*(4) = 12 (Brandt, Geist and Peters, 2017). The nine-voter impossibility is also formally verified
-  in the Lean 4 proof assistant.
+  Moulin showed that every Condorcet extension suffers from the no-show paradox: with at least four alternatives and enough voters, some voter is better off abstaining. Brandt, Geist and Peters (BGP) used SAT solving to find the exact number of potential voters needed with four alternatives: twelve. They noted that five alternatives were beyond the reach of their method. We show that five alternatives lower the threshold. On a pool of nine potential voters, no resolute Condorcet extension satisfies participation, even if the rule may depend on the identities of the voters. By BGP's Lemma 1 the same holds for every number of alternatives m ≥ 5. The proof is a certificate of 28 profiles. We print the contradiction in full as 48 elementary steps that a reader can check by hand. In the other direction, we give an anonymous, pairwise Condorcet extension that satisfies participation on every profile with at most six voters. Two independently written programs checked it exhaustively, one of them blind. Hence the five-alternative threshold satisfies 7 ≤ n*(5) ≤ 9, for arbitrary rules and for anonymous rules alike.
 preferred-citation:
   type: unpublished
   title: "The no-show paradox with five alternatives: nine voters suffice, six do not"
@@ -32,8 +40,20 @@ preferred-citation:
     - given-names: Jesse
       family-names: Sunil
       orcid: "https://orcid.org/0009-0004-9419-5159"
+      affiliation: "Independent researcher"
   year: 2026
+  month: 12
+  version: "1.2"
+  status: preprint
   doi: 10.5281/zenodo.24874487
+  identifiers:
+    - type: doi
+      value: 10.5281/zenodo.25088400
+      description: "Version 1.2 (Zenodo)"
+    - type: other
+      value: "hexagon:2612.01275v1"
+      description: "Hexagon preprint record, https://hexagonmath.org/2612.01275v1"
   publisher:
     name: Zenodo
-  url: "https://github.com/jessesuniljs1-collab/noshow-five-alternatives"
+  url: "https://jessesuniljs1-collab.github.io/noshow-five-alternatives/"
+  notes: "Preprint, version 1.2. Not peer reviewed."
