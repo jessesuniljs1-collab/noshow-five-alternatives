@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24874487.svg)](https://doi.org/10.5281/zenodo.24874487)
 
-**Jesse Sunil** · Independent researcher · ORCID [0009-0004-9419-5159](https://orcid.org/0009-0004-9419-5159)
+**Jesse Sunil** · Independent researcher · ORCID [0009-0004-9419-5159](https://orcid.org/0009-0004-9419-5159) · [Research homepage](https://jessesuniljs1-collab.github.io/)
 
 Preprint, version 1.2, 11 December 2026 (original manuscript dated 6 December 2026). **Not peer reviewed.**
 
