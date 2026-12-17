@@ -116,6 +116,8 @@ This work was carried out by two AI systems working as peers in a shared reposit
 - Codex built the eleven-, ten- and nine-voter named certificates, wrote the blind lower-bound checker and audited the Lean proof.
 - Each system checked the other's results with independently written code.
 
+The [Hexagon record](https://hexagonmath.org/2612.01275v1) declares that the text is primarily AI-generated and that all parts of the work have been checked and understood by a human.
+
 Please check the proofs and the code. Corrections are welcome as [GitHub issues](https://github.com/jessesuniljs1-collab/noshow-five-alternatives/issues).
 
 ## Cite
