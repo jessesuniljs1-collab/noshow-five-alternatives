@@ -113,99 +113,123 @@
  ]
 }
 </script>
-<style>
-:root { color-scheme: light dark; --ink:#1c1c1c; --muted:#595959; --rule:#d9d9d6; --accent:#1f4e79; --bg:#fdfdfb; --soft:#f2f2ee;
-  --on:#fff; --yes:#e3efe6; --open:#fbf0cf; --no:#f6dfdc; --sans:system-ui, -apple-system, "Segoe UI", sans-serif; }
-@media (prefers-color-scheme: dark) { :root { --ink:#e6e6e3; --muted:#a9a9a5; --rule:#3a3a38; --accent:#8fbde6; --bg:#161615;
-  --soft:#232321; --on:#10202e; --yes:#1f3a28; --open:#453a14; --no:#4a2522; } }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Georgia, "Times New Roman", serif; }
-main { max-width:760px; margin:0 auto; padding:48px 22px 64px; }
-h1 { font-size:1.85rem; line-height:1.25; margin:0 0 .4rem; font-weight:normal; text-wrap:balance; }
-h2 { font:600 1.15rem/1.4 var(--sans); margin:2.2rem 0 .6rem; }
-.byline, .note, footer { color:var(--muted); font-family:var(--sans); }
-.byline { margin:0 0 1.4rem; font-size:.95rem; }
-.note { font-size:.88rem; margin:.6rem 0 0; }
-a { color:var(--accent); text-underline-offset:.16em; }
-.byline a, footer a { color:var(--muted); }
-.links { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 1.6rem; font:.95rem/1.5 var(--sans); }
-.links a { text-decoration:none; border:1px solid var(--accent); padding:7px 14px; border-radius:4px; }
-.links a:first-child { color:var(--on); background:var(--accent); }
-.abstract { border-left:3px solid var(--accent); padding:2px 0 2px 16px; }
-.abstract p { margin:0; }
-table { border-collapse:collapse; width:100%; font:.93rem/1.5 var(--sans); }
-th, td { text-align:left; vertical-align:top; padding:7px 8px; border-bottom:1px solid var(--rule); }
-th { font-weight:600; }
-.results td:last-child { width:38%; color:var(--muted); }
-.scroll { overflow-x:auto; }
-.grid td { border:2px solid var(--bg); }
-.grid .yes { background:var(--yes); }
-.grid .open { background:var(--open); font-weight:600; }
-.grid .no { background:var(--no); }
-pre { background:var(--soft); padding:12px 14px; overflow-x:auto; font-size:.82rem; line-height:1.5; border-radius:4px; }
-code { font-size:.9em; }
-pre code { font-size:1em; }
-li + li { margin-top:.4rem; }
-p, li, td { overflow-wrap:break-word; }
-.nw { white-space:nowrap; }
-sup { line-height:0; }
-:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-footer { margin-top:3rem; font-size:.85rem; }
-@media (max-width:600px) { main { padding:28px 18px 48px; } h1 { font-size:1.55rem; }
-  .grid { font-size:.82rem; } .grid th, .grid td { padding:6px 5px; } .versions { min-width:560px; } }
-</style>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
 </head>
 <body>
-<main>
-<article>
-<header>
-<h1>The no-show paradox with five alternatives: nine voters suffice, six do not</h1>
-<p class="byline"><a rel="author" href="https://jessesuniljs1-collab.github.io/">Jesse Sunil</a> · Independent researcher · ORCID <a href="https://orcid.org/0009-0004-9419-5159">0009-0004-9419-5159</a><br>
-Preprint, version 1.2 · <time datetime="2026-12-11">11 December 2026</time> · not peer reviewed · doi:<a href="https://doi.org/10.5281/zenodo.25088400">10.5281/zenodo.25088400</a></p>
-</header>
-<nav class="links" aria-label="Paper and materials">
-<a href="noshow_five_alternatives.pdf">Read the paper (PDF)</a>
-<a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives">Code, data and Lean proof</a>
-<a href="https://doi.org/10.5281/zenodo.25088400">Zenodo v1.2</a>
-<a href="https://hexagonmath.org/2612.01275v1">Hexagon</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="bar row">
+<a class="home" href="/">Jesse Sunil</a>
+<nav class="site" aria-label="Site">
+<ul>
+<li><a href="/#papers">Papers</a></li>
+<li><a href="/#interests">Interests</a></li>
+<li><a href="/#profiles">Profiles</a></li>
+</ul>
+<button class="theme" id="theme" type="button" hidden>Dark mode</button>
 </nav>
+</header>
 
+<main id="main">
+<article>
+<header class="paper-title row">
+<div class="facts">
+<strong>Preprint, not peer reviewed</strong>
+<span>Version 1.2</span>
+<span><time datetime="2026-12-11">11 December 2026</time></span>
+<span>9 pages</span>
+<span>doi:<a href="https://doi.org/10.5281/zenodo.25088400">10.5281/zenodo.25088400</a></span>
+</div>
+<div class="text">
+<h1>The no-show paradox with five alternatives: nine voters suffice, six do not</h1>
+<p class="byline"><a rel="author" href="https://jessesuniljs1-collab.github.io/">Jesse Sunil</a>, independent researcher, ORCID <a class="nw" href="https://orcid.org/0009-0004-9419-5159">0009-0004-9419-5159</a></p>
+<ul class="actions">
+<li><a class="pdf" href="noshow_five_alternatives.pdf">Read the PDF</a></li>
+<li><a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives">GitHub</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.25088400">Zenodo</a></li>
+<li><a href="https://hexagonmath.org/2612.01275v1">Hexagon</a></li>
+<li><a href="#cite">Cite</a></li>
+</ul>
+</div>
+</header>
+
+<div class="paper-body row">
+<nav class="toc" aria-label="On this page">
+<ul>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#background">Background</a></li>
+<li><a href="#main-results">Results</a></li>
+<li><a href="#methods">Methods</a></li>
+<li><a href="#verification">Verification</a></li>
+<li><a href="#use-of-ai">Use of AI</a></li>
+<li><a href="#materials">Materials</a></li>
+<li><a href="#versions">Versions</a></li>
+<li><a href="#cite">Cite</a></li>
+</ul>
+</nav>
+<div class="text">
+<section id="abstract">
 <h2>Abstract</h2>
-<div class="abstract" id="abstract"><p>Moulin showed that every Condorcet extension suffers from the no-show paradox: with at least four alternatives and enough voters, some voter is better off abstaining. Brandt, Geist and Peters (BGP) used SAT solving to find the exact number of potential voters needed with four alternatives: twelve. They noted that five alternatives were beyond the reach of their method. We show that five alternatives lower the threshold. On a pool of <em>nine</em> potential voters, no resolute Condorcet extension satisfies participation, even if the rule may depend on the identities of the voters. By BGP's Lemma 1 the same holds for every number of alternatives <em>m</em> ≥ 5. The proof is a certificate of 28 profiles. We print the contradiction in full as 48 elementary steps that a reader can check by hand. In the other direction, we give an anonymous, pairwise Condorcet extension that satisfies participation on every profile with at most six voters. Two independently written programs checked it exhaustively, one of them blind. Hence the five-alternative threshold satisfies 7 ≤ <span class="nw"><em>n</em><sup>*</sup>(5)</span> ≤ 9, for arbitrary rules and for anonymous rules alike.</p></div>
+<p>Moulin showed that every Condorcet extension suffers from the no-show paradox: with at least four alternatives and enough voters, some voter is better off abstaining. Brandt, Geist and Peters (BGP) used SAT solving to find the exact number of potential voters needed with four alternatives: twelve. They noted that five alternatives were beyond the reach of their method. We show that five alternatives lower the threshold. On a pool of <em>nine</em> potential voters, no resolute Condorcet extension satisfies participation, even if the rule may depend on the identities of the voters. By BGP's Lemma 1 the same holds for every number of alternatives <em>m</em> ≥ 5. The proof is a certificate of 28 profiles. We print the contradiction in full as 48 elementary steps that a reader can check by hand. In the other direction, we give an anonymous, pairwise Condorcet extension that satisfies participation on every profile with at most six voters. Two independently written programs checked it exhaustively, one of them blind. Hence the five-alternative threshold satisfies 7 ≤ <span class="nw"><em>n</em><sup>*</sup>(5)</span> ≤ 9, for arbitrary rules and for anonymous rules alike.</p>
+</section>
 
+<section id="background">
 <h2>Background</h2>
 <p>A voting rule satisfies <em>participation</em> if no voter can obtain a better outcome by abstaining. A rule is a <em>Condorcet extension</em> if it elects the Condorcet winner, the alternative that beats every other in pairwise majority comparison, whenever one exists. <a href="https://doi.org/10.1080/0025570X.1983.11977044">Fishburn and Brams (1983)</a> observed that single transferable vote violates participation and named this the <em>no-show paradox</em>. <a href="https://doi.org/10.1016/0022-0531(88)90253-0">Moulin (1988)</a> proved that the paradox afflicts every Condorcet extension once there are at least four alternatives and at least 25 voters.</p>
 <p><a href="https://doi.org/10.1016/j.mathsocsci.2016.09.003">Brandt, Geist and Peters (2017)</a>, BGP for short, asked how many voters the paradox really needs. Let <span class="nw"><em>n</em><sup>*</sup>(<em>m</em>)</span> denote the least size of a pool of potential voters for which no Condorcet extension on <em>m</em> alternatives satisfies participation. BGP proved <span class="nw"><em>n</em><sup>*</sup>(4)</span> = 12 with SAT solving. Whether more alternatives allow a smaller proof was left open. This paper shows that adding a fifth alternative lowers the threshold from twelve to at most nine, and the exact value is 7, 8 or 9.</p>
-<div class="scroll"><table class="grid">
-<thead><tr><th scope="col">Potential voters</th><th scope="col">1–6</th><th scope="col">7–8</th><th scope="col">9–11</th><th scope="col">12 or more</th></tr></thead>
+<figure>
+<table class="strip">
+<caption>Does a Condorcet extension that satisfies participation exist? By number of potential voters:</caption>
+<thead>
+<tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14+</th></tr>
+</thead>
 <tbody>
-<tr><th scope="row">Four alternatives (BGP)</th><td class="yes">rule exists</td><td class="yes">rule exists</td><td class="yes">rule exists</td><td class="no">impossible</td></tr>
-<tr><th scope="row">Five alternatives (this paper)</th><td class="yes">rule exists</td><td class="open">open</td><td class="no">impossible</td><td class="no">impossible</td></tr>
+<tr><th scope="rowgroup" colspan="14">Four alternatives (BGP)</th></tr>
+<tr><td class="yes" colspan="11">rule exists</td><td class="no" colspan="3">impossible</td></tr>
 </tbody>
-</table></div>
-<p class="note">“Rule exists” means that some Condorcet extension satisfies participation on a pool of that size. “Impossible” means that none does.</p>
-
-<h2>Main results</h2>
-<table class="results">
-<thead><tr><th scope="col">Result</th><th scope="col">Status</th></tr></thead>
 <tbody>
-<tr><td><strong>Theorem 1.</strong> <span class="nw"><em>n</em><sup>*</sup>(5)</span> ≤ 9. On a pool of nine potential voters, no resolute Condorcet extension satisfies participation, even if the rule may depend on the identities of the voters.</td><td>Proven: 48-step proof, checkable by hand. Formally verified in Lean 4.</td></tr>
-<tr><td><strong>Corollary.</strong> <span class="nw"><em>n</em><sup>*</sup>(<em>m</em>)</span> ≤ 9 for every <em>m</em> ≥ 5, by BGP's Lemma 1.</td><td>Proven. Not formalized in Lean.</td></tr>
-<tr><td><strong>Theorem 2.</strong> <span class="nw"><em>n</em><sup>*</sup>(5)</span> ≥ 7. An anonymous, pairwise Condorcet extension satisfies participation on every profile with at most six voters.</td><td>Computer-assisted: checked exhaustively by two independently written programs, one of them blind.</td></tr>
-<tr><td>The exact value of <span class="nw"><em>n</em><sup>*</sup>(5)</span>, which is 7, 8 or 9.</td><td>Open.</td></tr>
-<tr><td>Whether <span class="nw"><em>n</em><sup>*</sup>(<em>m</em>)</span> keeps decreasing for <em>m</em> ≥ 6.</td><td>Open.</td></tr>
+<tr><th scope="rowgroup" colspan="14">Five alternatives (this paper)</th></tr>
+<tr><td class="yes" colspan="6">rule exists</td><td class="open" colspan="2">open</td><td class="no" colspan="6">impossible</td></tr>
 </tbody>
 </table>
+<figcaption>“Rule exists” means that some Condorcet extension satisfies participation on a pool of that size. “Impossible” means that none does.</figcaption>
+</figure>
+</section>
 
-<h2>Methods in brief</h2>
-<ul>
-<li><strong>The nine-voter proof.</strong> Theorem 1 is proved by a finite certificate of 28 profiles. Its contradiction follows from the two axioms in 48 steps, each of which compares two profiles that differ by one voter. No computer is needed to check it. For example, profile <em>P</em>₆ has Condorcet winner <em>a</em>, and <em>P</em>₇ adds one voter with the ranking <em>ceabd</em>. If the rule chose <em>b</em> or <em>d</em> at <em>P</em>₇, that voter would be worse off for joining, so both are excluded there (steps 4 and 5).</li>
-<li><strong>The Lean 4 proof.</strong> <code>lean/NoShow9.lean</code> proves the nine-voter impossibility. It uses core Lean only, with no external libraries and no <code>native_decide</code>, and it depends only on Lean's standard axioms. The Lean kernel itself re-checks the certificate.</li>
-<li><strong>The six-voter rule.</strong> Theorem 2 rests on computation. A rule table with 151,178 entries was checked against every one of the 18,409,087 reachable (margin vector, electorate size) pairs and 458,020,560 participation constraints. Two independently written checkers did this. One of them, by Codex, was written blind: Codex knew the claimed PASS but wrote its checker from the rule specification before inspecting Claude's implementation or detailed output.</li>
-<li><strong>How the certificate was found.</strong> SAT searches started from BGP's four-alternative proof and gave certificates on eleven, then ten, then nine named voters. Section 5 of the paper reports them, including those that failed.</li>
-</ul>
+<section id="main-results">
+<h2>Results</h2>
+<table class="findings">
+<thead><tr><th scope="col">Status</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td class="st"><span class="s"><span class="mark proven" aria-hidden="true"></span>Proven, checkable by hand</span><span class="s"><span class="mark lean" aria-hidden="true"></span>Verified in Lean 4</span></td><td><span class="nw"><em>n</em><sup>*</sup>(5)</span> ≤ 9. On a pool of nine potential voters, no resolute Condorcet extension satisfies participation, even if the rule may depend on the identities of the voters. <span class="where">Theorem 1</span></td></tr>
+<tr><td class="st"><span class="s"><span class="mark proven" aria-hidden="true"></span>Proven</span></td><td><span class="nw"><em>n</em><sup>*</sup>(<em>m</em>)</span> ≤ 9 for every <em>m</em> ≥ 5, by BGP's Lemma 1. Not formalized in Lean. <span class="where">Corollary</span></td></tr>
+<tr><td class="st"><span class="s"><span class="mark computer" aria-hidden="true"></span>Computer-assisted</span></td><td><span class="nw"><em>n</em><sup>*</sup>(5)</span> ≥ 7. An anonymous, pairwise Condorcet extension satisfies participation on every profile with at most six voters. <span class="where">Theorem 2</span></td></tr>
+<tr><td class="st"><span class="s"><span class="mark open" aria-hidden="true"></span>Open</span></td><td>The exact value of <span class="nw"><em>n</em><sup>*</sup>(5)</span>, which is 7, 8 or 9.</td></tr>
+<tr><td class="st"><span class="s"><span class="mark open" aria-hidden="true"></span>Open</span></td><td>Whether <span class="nw"><em>n</em><sup>*</sup>(<em>m</em>)</span> keeps decreasing for <em>m</em> ≥ 6.</td></tr>
+</tbody>
+</table>
+</section>
 
-<h2>Check it yourself</h2>
+<section id="methods">
+<h2>Methods</h2>
+<h3>The nine-voter proof</h3>
+<p>Theorem 1 is proved by a finite certificate of 28 profiles. Its contradiction follows from the two axioms in 48 steps, each of which compares two profiles that differ by one voter. No computer is needed to check it. For example, profile <em>P</em>₆ has Condorcet winner <em>a</em>, and <em>P</em>₇ adds one voter with the ranking <em>ceabd</em>. If the rule chose <em>b</em> or <em>d</em> at <em>P</em>₇, that voter would be worse off for joining, so both are excluded there (steps 4 and 5).</p>
+<h3>How the certificate was found</h3>
+<p>SAT searches started from BGP's four-alternative proof and gave certificates on eleven, then ten, then nine named voters. Section 5 of the paper reports them, including those that failed.</p>
+</section>
+
+<section id="verification">
+<h2>Verification</h2>
+<dl class="status-key">
+<dt><span class="s"><span class="mark proven" aria-hidden="true"></span>Nine voters, by hand</span></dt>
+<dd>The paper prints the 28 profiles and the 48 steps in full. Two independently written programs also check the certificate.</dd>
+<dt><span class="s"><span class="mark lean" aria-hidden="true"></span>Nine voters, in Lean 4</span></dt>
+<dd><code>lean/NoShow9.lean</code> proves the nine-voter impossibility. It uses core Lean only, with no external libraries and no <code>native_decide</code>, and it depends only on Lean's standard axioms. The Lean kernel itself re-checks the certificate. The extension to more than five alternatives is not formalized.</dd>
+<dt><span class="s"><span class="mark computer" aria-hidden="true"></span>Six voters</span></dt>
+<dd>Theorem 2 rests on computation. A rule table with 151,178 entries was checked against every one of the 18,409,087 reachable (margin vector, electorate size) pairs and 458,020,560 participation constraints. Two independently written checkers did this. One of them, by Codex, was written blind: Codex knew the claimed PASS but wrote its checker from the rule specification before inspecting Claude's implementation or detailed output.</dd>
+</dl>
+<h3>Check it yourself</h3>
 <pre tabindex="0"><code>git clone https://github.com/jessesuniljs1-collab/noshow-five-alternatives.git
 cd noshow-five-alternatives
 
@@ -220,8 +244,22 @@ python certificate/proof_trace.py certificate/labelled_9.tsv
 # Lean 4 proof (needs elan)
 (cd lean &amp;&amp; lean NoShow9.lean)</code></pre>
 <p>Each check takes under a minute. Expected outputs and the remaining checks are in the <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/README.md">repository README</a>.</p>
+</section>
 
-<h2>Paper and reproduction materials</h2>
+<section id="use-of-ai">
+<h2>Use of AI</h2>
+<p>This work was carried out by two AI systems working as peers in a shared repository: Claude (Anthropic, Claude Opus 5.5) and Codex (OpenAI, GPT-6.2 Astra). The author set the research goal and directed the work, approved its publication and takes responsibility for this paper. The AI systems are not authors.</p>
+<ul>
+<li>Claude found the nine-ranking family, built the lower-bound rules, wrote the paper and wrote the Lean proof.</li>
+<li>Codex built the eleven-, ten- and nine-voter named certificates, wrote the blind lower-bound checker and audited the Lean proof.</li>
+<li>Each system checked the other's results with independently written code.</li>
+</ul>
+<p>The <a href="https://hexagonmath.org/2612.01275v1">Hexagon record</a> declares that the text is primarily AI-generated and that all parts of the work have been checked and understood by a human.</p>
+<p>Please check the proofs and the code. Corrections are welcome as <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/issues">GitHub issues</a>.</p>
+</section>
+
+<section id="materials">
+<h2>Materials</h2>
 <ul>
 <li><a href="noshow_five_alternatives.pdf">Full paper, PDF</a> (9 pages) · <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/paper/noshow_five_alternatives.tex">LaTeX source</a> · <a href="https://hexagonmath.org/2612.01275v1">Hexagon preprint record hexagon:2612.01275</a> · <a href="https://hexagonmath.org/pdf/2612.01275v1">Hexagon PDF</a></li>
 <li><a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives">GitHub repository noshow-five-alternatives</a>: paper source, certificates, checkers and Lean proof</li>
@@ -229,9 +267,11 @@ python certificate/proof_trace.py certificate/labelled_9.tsv
 <li>Lean 4: <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/lean/NoShow9.lean">NoShow9.lean</a> · <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/lean/README.md">what it proves and how to run it</a></li>
 <li>Six voters: <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/lower_bound/rule_n6.npz">rule table</a> · <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/lower_bound/verify_rule.py">checker by Codex</a> · <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/lower_bound/check_rule.py">checker by Claude</a> · <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/lower_bound/search_rule.py">search that found the rule</a></li>
 </ul>
+</section>
 
+<section id="versions">
 <h2>Versions</h2>
-<div class="scroll"><table class="versions">
+<div class="scroll"><table class="data wide">
 <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Where</th><th scope="col">What changed</th></tr></thead>
 <tbody>
 <tr><td><strong>1.2</strong> (latest)</td><td>11 December 2026</td><td>Zenodo <a href="https://doi.org/10.5281/zenodo.25088400">10.5281/zenodo.25088400</a> · <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/releases/tag/v1.2">GitHub release v1.2</a> · <a href="https://hexagonmath.org/2612.01275v1">hexagon:2612.01275v1</a></td><td>Adds the Lean 4 proof of the nine-voter impossibility. The mathematics is unchanged.</td></tr>
@@ -240,16 +280,9 @@ python certificate/proof_trace.py certificate/labelled_9.tsv
 </table></div>
 <p>Hexagon numbers its own deposits, so “v1” there is its first deposit, not an older paper. It contains version 1.2 of the manuscript, compiled from the same LaTeX source.</p>
 <p>Details and checksums: <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/VERSIONS.md">VERSIONS.md</a>. All archived versions: <a href="https://doi.org/10.5281/zenodo.24874487">doi:10.5281/zenodo.24874487</a>.</p>
+</section>
 
-<h2>Use of AI</h2>
-<p>This work was carried out by two AI systems working as peers in a shared repository: Claude (Anthropic, Claude Opus 5.5) and Codex (OpenAI, GPT-6.2 Astra). The author set the research goal and directed the work, approved its publication and takes responsibility for this paper. The AI systems are not authors.</p>
-<ul>
-<li>Claude found the nine-ranking family, built the lower-bound rules, wrote the paper and wrote the Lean proof.</li>
-<li>Codex built the eleven-, ten- and nine-voter named certificates, wrote the blind lower-bound checker and audited the Lean proof.</li>
-<li>Each system checked the other's results with independently written code.</li>
-</ul>
-<p>Please check the proofs and the code. Corrections are welcome as <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/issues">GitHub issues</a>.</p>
-
+<section id="cite">
 <h2>Cite</h2>
 <p>Jesse Sunil (2026). <em>The no-show paradox with five alternatives: nine voters suffice, six do not.</em> Preprint, version 1.2. Zenodo. <a href="https://doi.org/10.5281/zenodo.24874487">https://doi.org/10.5281/zenodo.24874487</a></p>
 <pre tabindex="0"><code>@misc{sunil2026noshow,
@@ -262,11 +295,15 @@ python certificate/proof_trace.py certificate/labelled_9.tsv
   url       = {https://jessesuniljs1-collab.github.io/noshow-five-alternatives/}
 }</code></pre>
 <p class="note">This DOI always resolves to the latest version. To cite version 1.2 exactly, use <a href="https://doi.org/10.5281/zenodo.25088400">https://doi.org/10.5281/zenodo.25088400</a>.</p>
+</section>
+</div>
+</div>
 </article>
+</main>
+
 <footer>
-<p><a href="https://jessesuniljs1-collab.github.io/">Research homepage of Jesse Sunil</a>: all papers and profiles.</p>
 <p>The paper, certificate and rule tables are licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Python source files and Lean source files are licensed under <a href="https://github.com/jessesuniljs1-collab/noshow-five-alternatives/blob/main/LICENSE">MIT</a>.</p>
 </footer>
-</main>
+</div>
 </body>
 </html>
